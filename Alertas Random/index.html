@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Imagen Aleatoria OBS</title>
+    <style>
+        /* Fondo transparente para OBS y centrado automático */
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: transparent;
+            overflow: hidden; /* Evita que salgan barras de desplazamiento */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh; /* Ocupa todo el alto de la fuente en OBS */
+        }
+
+        /* Ajusta la imagen para que nunca se deforme ni se salga del cuadro */
+        #imagen-aleatoria {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            /* Pequeña animación de aparición (opcional) */
+            animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.5); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Aquí es donde aparecerá la imagen -->
+    <img id="imagen-aleatoria" src="" alt="Alerta">
+
+    <script>
+        // 1. Reemplaza estos nombres por los nombres exactos de tus archivos.
+        // Como están en la misma carpeta que este HTML, solo necesitas el nombre del archivo.
+        const imagenes = [
+            "./imagen.gif", 
+            "/imagen2.gif", 
+            "/imagen3.gif"  
+        ];
+
+        // 2. El código elige un número al azar entre las opciones disponibles
+        const indiceAleatorio = Math.floor(Math.random() * imagenes.length);
+        const imagenElegida = imagenes[indiceAleatorio];
+
+        // 3. Le decimos a la página que muestre la imagen ganadora
+        document.getElementById("imagen-aleatoria").src = imagenElegida;
+    </script>
+
+</body>
+</html>
